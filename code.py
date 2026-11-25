@@ -12,6 +12,7 @@ NUM_PIXELS = 46
 RING_BRIGHTNESS = 0.1
 BRIGHTNESS = 0.1
 STEP_DELAY = 0.08
+SINGLE_NEO_TIME = 2
 
 YELLOW = (255, 255, 0)
 OFF = (0, 0, 0)
@@ -76,7 +77,8 @@ def close_flower(index):
         flower_rings[index].show()
         time.sleep(0.05)
 
-status = neopixel.NeoPixel(board.NEOPIXEL, 1, brightness=0.3)
+single_neo = neopixel.NeoPixel(board.D13, 1, brightness=0.3)
+single_neo[0] = OFF
 
 pixels = neopixel.NeoPixel(
     board.EXTERNAL_NEOPIXELS,
@@ -97,12 +99,21 @@ was_pressed = False
 pressed_at = 0.0
 last_step = time.monotonic()
 last_beat = time.monotonic()
+last_single_neo_toggle = time.monotonic()
+single_neo_on = False
 
 while True:
     now = time.monotonic()
     pressed = not sensor.value
 
-    status[0] = GREEN if pressed else RED
+    if pressed:
+        single_neo_on = False
+        single_neo[0] = OFF
+        last_single_neo_toggle = now
+    elif now - last_single_neo_toggle >= SINGLE_NEO_TIME:
+        last_single_neo_toggle = now
+        single_neo_on = not single_neo_on
+        single_neo[0] = RED if single_neo_on else OFF
 
     if pressed and not was_pressed:
         presses += 1
