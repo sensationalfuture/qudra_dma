@@ -12,7 +12,7 @@ NUM_PIXELS = 46
 RING_BRIGHTNESS = 0.1
 BRIGHTNESS = 0.1
 STEP_DELAY = 0.08
-SINGLE_NEO_TIME = 2
+SINGLE_NEO_TIME = 0.5
 
 YELLOW = (255, 255, 0)
 OFF = (0, 0, 0)
@@ -129,7 +129,7 @@ while True:
 
         if pressed:
             if lit < NUM_PIXELS:
-                pixels[lit] = YELLOW
+                pixels[NUM_PIXELS - 1 - lit] = YELLOW
                 lit += 1
                 pixels.show()
             elif flowers_open < len(flower_servos):
@@ -142,7 +142,7 @@ while True:
             close_flower(flowers_open)
         elif lit > 0:
             lit -= 1
-            pixels[lit] = OFF
+            pixels[NUM_PIXELS - 1 - lit] = OFF
             pixels.show()
 
     if now - last_beat >= 3.0:
