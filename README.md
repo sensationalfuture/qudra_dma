@@ -1,4 +1,5 @@
-Qudra (قُدْرَة) README 
+Qudra (قُدْرَة) 
+
 Ryan . Darko . Durjoy
 
 Project overview
